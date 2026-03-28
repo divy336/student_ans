@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyDesk Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --bg: #0F1117;
+            --surface: #181C27;
+            --surface2: #1E2336;
+            --surface3: #252A3E;
+            --accent: #4F8EF7;
+            --accent2: #7B6EF6;
+            --accent-glow: rgba(79, 142, 247, 0.15);
+            --success: #34D399;
+            --warning: #FBBF24;
+            --danger: #F87171;
+            --text: #E8EBF4;
+            --text-muted: #6B7399;
+            --text-dim: #9AA3C8;
+            --border: rgba(255, 255, 255, 0.06);
+            --border-accent: rgba(79, 142, 247, 0.3);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-accent: 0 0 24px rgba(79, 142, 247, 0.2);
+        }
+        
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        /* Scrollbar */
+        
+         ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: var(--surface3);
+            border-radius: 99px;
+        }
+        
+         ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+        /* Background mesh */
+        
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse 60% 40% at 20% 10%, rgba(79, 142, 247, 0.06) 0%, transparent 60%), radial-gradient(ellipse 40% 30% at 80% 80%, rgba(123, 110, 246, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        /* ===== HEADER ===== */
+        
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 17, 23, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+        
+        .back-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        
+        .back-btn:hover {
+            background: var(--surface3);
+            color: var(--text);
+            transform: translateX(-2px);
+        }
+        
+        .back-btn.visible {
+            display: flex;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            box-shadow: 0 0 16px rgba(79, 142, 247, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .logo-text {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--text);
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        .header-badge {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            padding: 3px 10px;
+            border-radius: 99px;
+            white-space: nowrap;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        /* ===== PAGES ===== */
+        
+        .page {
+            display: none;
+            animation: fadeSlide 0.3s ease;
+            min-height: calc(100vh - 64px);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+        /* ===== SECTION TITLE ===== */
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--text);
+            letter-spacing: -0.5px;
+        }
+        
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        /* ===== BUTTONS ===== */
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 18px;
+            border-radius: var(--radius-sm);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+            white-space: nowrap;
+            letter-spacing: 0.1px;
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #3a6fd4);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(79, 142, 247, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(79, 142, 247, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #34D399, #059669);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(52, 211, 153, 0.25);
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-1px);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #FBBF24, #D97706);
+            color: #1a1200;
+            box-shadow: 0 4px 14px rgba(251, 191, 36, 0.2);
+        }
+        
+        .btn-warning:hover {
+            transform: translateY(-1px);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #F87171, #DC2626);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(248, 113, 113, 0.25);
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-1px);
+        }
+        
+        .btn-ghost {
+            background: var(--surface2);
+            color: var(--text-dim);
+            border: 1px solid var(--border);
+        }
+        
+        .btn-ghost:hover {
+            background: var(--surface3);
+            color: var(--text);
+        }
+        
+        .btn-icon {
+            padding: 9px;
+            font-size: 16px;
+        }
+        /* ===== SUBJECTS GRID ===== */
+        
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        
+        .subject-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.34, 1.2, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--accent-glow), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-accent);
+            box-shadow: var(--shadow-accent);
+        }
+        
+        .subject-card:hover::before {
+            opacity: 1;
+        }
+        
+        .subject-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        
+        .subject-emoji {
+            font-size: 36px;
+            line-height: 1;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+        }
+        
+        .subject-actions {
+            display: flex;
+            gap: 6px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        
+        .subject-card:hover .subject-actions {
+            opacity: 1;
+        }
+        
+        .icon-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--text-muted);
+            transition: all 0.15s;
+        }
+        
+        .icon-btn:hover.edit {
+            background: rgba(251, 191, 36, 0.15);
+            border-color: var(--warning);
+            color: var(--warning);
+        }
+        
+        .icon-btn:hover.delete {
+            background: rgba(248, 113, 113, 0.15);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        
+        .subject-name {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 17px;
+            color: var(--text);
+            margin-bottom: 4px;
+            letter-spacing: -0.3px;
+        }
+        
+        .subject-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+        
+        .progress-bar-wrap {
+            background: var(--surface3);
+            border-radius: 99px;
+            height: 5px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+        
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 20px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3));
+            border-radius: 99px;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        
+        .progress-label span:last-child {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        /* ===== QUESTIONS PAGE ===== */
+        
+        .questions-header-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .q-header-emoji {
+            font-size: 48px;
+        }
+        
+        .q-header-info {
+            flex: 1;
+        }
+        
+        .q-header-name {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 26px;
+            color: var(--text);
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+        
+        .q-stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .q-stat {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        
+        .q-stat strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        /* ===== QUESTION CARDS ===== */
+        
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        
+        .question-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+        
+        .question-card:hover {
+            border-color: var(--border-accent);
+        }
+        
+        .question-card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 18px 20px;
+        }
+        
+        .q-number {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+            margin-top: 2px;
+            font-family: 'Syne', sans-serif;
+        }
+        
+        .q-text {
+            flex: 1;
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.6;
+            font-weight: 400;
+        }
+        
+        .q-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        
+        .answer-section {
+            border-top: 1px solid var(--border);
+        }
+        
+        .answer-tap {
+            padding: 14px 20px;
+            font-size: 13px;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            user-select: none;
+        }
+        
+        .answer-tap:hover {
+            background: var(--surface2);
+            color: var(--accent);
+        }
+        
+        .answer-tap::before {
+            content: '✏️';
+            font-size: 14px;
+        }
+        
+        .answer-display {
+            padding: 16px 20px 16px 62px;
+            display: none;
+        }
+        
+        .answer-display.has-answer {
+            display: block;
+        }
+        
+        .answer-edit-area {
+            padding: 14px 20px;
+            display: none;
+        }
+        
+        .answer-edit-area.active {
+            display: block;
+        }
+        
+        .answer-textarea {
+            width: 100%;
+            min-height: 120px;
+            background: var(--surface2);
+            border: 1px solid var(--border-accent);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            padding: 12px 14px;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s;
+            line-height: 1.6;
+        }
+        
+        .answer-textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.1);
+        }
+        
+        .answer-edit-btns {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        /* ===== MARKDOWN ===== */
+        
+        .md-content h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .md-content h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        
+        .md-content h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-dim);
+        }
+        
+        .md-content p {
+            margin-bottom: 8px;
+            color: var(--text-dim);
+            font-size: 14px;
+        }
+        
+        .md-content strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+        
+        .md-content em {
+            font-style: italic;
+            color: var(--text-dim);
+        }
+        
+        .md-content mark {
+            background: rgba(251, 191, 36, 0.25);
+            color: var(--warning);
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+        
+        .md-content code {
+            background: var(--surface3);
+            color: #7DD3FC;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        
+        .md-content blockquote {
+            border-left: 3px solid var(--accent);
+            padding-left: 14px;
+            color: var(--text-muted);
+            font-style: italic;
+            margin: 8px 0;
+        }
+        
+        .md-content ul {
+            padding-left: 18px;
+            color: var(--text-dim);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .md-content ol {
+            padding-left: 18px;
+            color: var(--text-dim);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .md-content li {
+            margin-bottom: 3px;
+        }
+        
+        .md-content hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 12px 0;
+        }
+        /* ===== EMPTY STATE ===== */
+        
+        .empty-state {
+            text-align: center;
+            padding: 80px 24px;
+        }
+        
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.6;
+        }
+        
+        .empty-state-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        
+        .empty-state-sub {
+            color: var(--text-muted);
+            font-size: 14px;
+            max-width: 360px;
+            margin: 0 auto 28px;
+            line-height: 1.7;
+        }
+        /* ===== MODAL ===== */
+        
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 500;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.2s ease;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+            animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .modal-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 19px;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 7px;
+            font-weight: 500;
+        }
+        
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            padding: 11px 14px;
+            outline: none;
+            transition: all 0.2s;
+        }
+        
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.1);
+        }
+        
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+        
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 6px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            max-height: 160px;
+            overflow-y: auto;
+        }
+        
+        .emoji-opt {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+            border: 2px solid transparent;
+        }
+        
+        .emoji-opt:hover {
+            background: var(--surface3);
+            transform: scale(1.15);
+        }
+        
+        .emoji-opt.selected {
+            border-color: var(--accent);
+            background: var(--accent-glow);
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 22px;
+        }
+        /* ===== TOAST ===== */
+        
+        .toast-container {
+            position: fixed;
+            bottom: 28px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+        
+        .toast {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            box-shadow: var(--shadow);
+            animation: toastIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: all;
+            min-width: 220px;
+            max-width: 360px;
+        }
+        
+        .toast.success {
+            border-left: 3px solid var(--success);
+        }
+        
+        .toast.error {
+            border-left: 3px solid var(--danger);
+        }
+        
+        .toast.info {
+            border-left: 3px solid var(--accent);
+        }
+        
+        .toast-fade {
+            animation: toastOut 0.3s ease forwards;
+        }
+        
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+        
+        @keyframes toastOut {
+            to {
+                opacity: 0;
+                transform: translateX(30px) scale(0.9);
+            }
+        }
+        /* ===== DATA TOOLS ===== */
+        
+        .data-tools {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        /* ===== SHARE MODAL ===== */
+        
+        .share-link-box {
+            background: var(--surface2);
+            border: 1px solid var(--border-accent);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            font-size: 13px;
+            color: var(--text-dim);
+            word-break: break-all;
+            line-height: 1.5;
+            font-family: 'Courier New', monospace;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+        /* ===== RESPONSIVE ===== */
+        
+        @media (max-width: 640px) {
+            .header {
+                padding: 0 16px;
+            }
+            .container {
+                padding: 20px 16px;
+            }
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+            .questions-header-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .q-header-emoji {
+                font-size: 36px;
+            }
+            .q-header-name {
+                font-size: 20px;
+            }
+            .logo-text {
+                font-size: 16px;
+            }
+            .emoji-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+            .modal {
+                padding: 22px 18px;
+            }
+            .data-tools .btn {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+            .subject-actions {
+                opacity: 1;
+            }
+            .header-actions .btn span {
+                display: none;
+            }
+            .answer-display {
+                padding-left: 20px;
+            }
+        }
+        /* file import hidden */
+        
+        #import-file {
+            display: none;
+        }
+        /* Skeleton loader placeholder */
+        
+        .loading-shimmer {
+            background: linear-gradient(90deg, var(--surface2) 25%, var(--surface3) 50%, var(--surface2) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 8px;
+        }
+        
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+        
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            padding: 3px 9px;
+            border-radius: 99px;
+            letter-spacing: 0.3px;
+        }
+        
+        .tag-success {
+            background: rgba(52, 211, 153, 0.12);
+            color: var(--success);
+            border: 1px solid rgba(52, 211, 153, 0.2);
+        }
+        
+        .tag-warning {
+            background: rgba(251, 191, 36, 0.12);
+            color: var(--warning);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+        
+        .tag-muted {
+            background: var(--surface2);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="back-btn" id="back-btn" onclick="goHome()" title="Back">←</button>
+            <a href="#" class="logo" onclick="goHome(); return false;">
+                <div class="logo-icon">📚</div>
+                <div class="logo-text">Study<span>Desk</span> Pro</div>
+            </a>
+            <div class="header-badge" id="header-badge">0 subjects</div>
+        </div>
+        <div class="header-actions" id="header-actions">
+            <button class="btn btn-ghost" onclick="generateShareLink()" title="Share">🔗 <span>Share</span></button>
+            <button class="btn btn-ghost" onclick="document.getElementById('import-file').click()" title="Import">📥 <span>Import</span></button>
+            <button class="btn btn-ghost" onclick="exportData()" title="Export">📤 <span>Export</span></button>
+            <button class="btn btn-primary" onclick="openAddSubjectModal()">+ Add Subject</button>
+            <input type="file" id="import-file" accept=".json" onchange="importData(event)">
+        </div>
+    </header>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Page: Home (Subjects) -->
+    <div class="page active" id="page-home">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">My Subjects</div>
+                    <div class="section-subtitle">Click a subject to manage questions</div>
+                </div>
+            </div>
+            <div id="subjects-container"></div>
+        </div>
+    </div>
+
+    <!-- Page: Questions -->
+    <div class="page" id="page-questions">
+        <div class="container">
+            <div id="questions-header-card"></div>
+            <div class="section-header">
+                <div>
+                    <div class="section-title">Questions</div>
+                </div>
+                <button class="btn btn-primary" onclick="openAddQuestionModal()">+ Add Question</button>
+            </div>
+            <div id="questions-container"></div>
+        </div>
+    </div>
+
+    <!-- Modal: Add/Edit Subject -->
+    <div class="modal-overlay" id="modal-subject">
+        <div class="modal">
+            <div class="modal-title" id="subject-modal-title">Add Subject</div>
+            <div class="form-group">
+                <label class="form-label">Subject Name</label>
+                <input type="text" class="form-input" id="subject-name-input" placeholder="e.g. Mathematics" maxlength="60">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Choose Emoji</label>
+                <div class="emoji-grid" id="emoji-grid"></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" onclick="closeModal('modal-subject')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveSubject()">Save Subject</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add/Edit Question -->
+    <div class="modal-overlay" id="modal-question">
+        <div class="modal">
+            <div class="modal-title" id="question-modal-title">Add Question</div>
+            <div class="form-group">
+                <label class="form-label">Question</label>
+                <textarea class="form-textarea" id="question-input" placeholder="Write your question here..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" onclick="closeModal('modal-question')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveQuestion()">Save Question</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Share Link -->
+    <div class="modal-overlay" id="modal-share">
+        <div class="modal">
+            <div class="modal-title">📡 Share Your Study Data</div>
+            <p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;line-height:1.7;">
+                Copy the link below and open it on another device to import all your study data instantly.
+            </p>
+            <div class="form-group">
+                <label class="form-label">Share Link</label>
+                <div class="share-link-box" id="share-link-box"></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" onclick="closeModal('modal-share')">Close</button>
+                <button class="btn btn-primary" onclick="copyShareLink()">📋 Copy Link</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =====================
+        // STATE
+        // =====================
+        let data = {
+            subjects: []
+        };
+        let currentSubjectId = null;
+        let editingSubjectId = null;
+        let editingQuestionId = null;
+        let selectedEmoji = '📘';
+        let shareLinkText = '';
+
+        const EMOJIS = ['📘', '📗', '📙', '📕', '📚', '📖', '🔬', '🧪', '🔭', '🧬', '⚗️', '🧲', '🌍', '🗺️', '🏛️', '🎭', '🎨', '🖼️', '🎵', '🎸', '🎹', '🎻', '💻', '🖥️', '📱', '🛠️', '⚙️', '🔧', '🔑', '🏆', '⭐', '🌟', '💡', '🔥', '❄️', '🌊', '🍀', '🌺', '🦋', '🐉', '🦁', '🐺', '🦊', '🐣', '🎯', '🎲', '🃏', '♟️', '🧩', '🚀', '✈️', '🌙', '☀️', '🌈', '⚡', '🔔', '📝', '✏️', '🖊️', '📐', '📏', '🔢', '💯', '🧮'];
+
+        // =====================
+        // LZ COMPRESSION (lz-string style, no deps)
+        // =====================
+        const LZ = (() => {
+            const keyStrBase64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';
+            const keyStrUriSafe = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$';
+            const baseReverseDic = {};
+
+            function getBaseValue(alpha, c) {
+                if (!baseReverseDic[alpha]) {
+                    baseReverseDic[alpha] = {};
+                    for (let i = 0; i < alpha.length; i++) baseReverseDic[alpha][alpha[i]] = i;
+                }
+                return baseReverseDic[alpha][c];
+            }
+
+            function compress(uncompressed) {
+                if (uncompressed == null) return '';
+                let i, val, contextDictionary = {},
+                    contextDictionaryToCreate = {},
+                    contextC = '',
+                    contextWC = '',
+                    contextW = '',
+                    contextEnLargeIn = 2,
+                    contextDictSize = 3,
+                    contextNumBits = 2,
+                    contextDataString = '',
+                    contextData = [],
+                    contextDataVal = 0,
+                    contextDataPosition = 0,
+                    ii;
+                for (ii = 0; ii < uncompressed.length; ii++) {
+                    contextC = uncompressed[ii];
+                    if (!Object.prototype.hasOwnProperty.call(contextDictionary, contextC)) {
+                        contextDictionary[contextC] = contextDictSize++;
+                        contextDictionaryToCreate[contextC] = true;
+                    }
+                    contextWC = contextW + contextC;
+                    if (Object.prototype.hasOwnProperty.call(contextDictionary, contextWC)) {
+                        contextW = contextWC;
+                    } else {
+                        if (Object.prototype.hasOwnProperty.call(contextDictionaryToCreate, contextW)) {
+                            if (contextW.charCodeAt(0) < 256) {
+                                for (i = 0; i < contextNumBits; i++) {
+                                    contextDataVal = (contextDataVal << 1);
+                                    if (contextDataPosition == 5) {
+                                        contextDataPosition = 0;
+                                        contextData.push(keyStrUriSafe.charAt(contextDataVal));
+                                        contextDataVal = 0;
+                                    } else contextDataPosition++;
+                                }
+                                val = contextW.charCodeAt(0);
+                                for (i = 0; i < 8; i++) {
+                                    contextDataVal = (contextDataVal << 1) | (val & 1);
+                                    val >>= 1;
+                                    if (contextDataPosition == 5) {
+                                        contextDataPosition = 0;
+                                        contextData.push(keyStrUriSafe.charAt(contextDataVal));
+                                        contextDataVal = 0;
+                                    } else contextDataPosition++;
+                                }
+                            } else {
+                                val = 1;
+                                for (i = 0; i < contextNumBits; i++) {
+                                    contextDataVal = (contextDataVal << 1) | val;
+                                    val = 0;
+                                    if (contextDataPosition == 5) {
+                                        contextDataPosition = 0;
+                                        contextData.push(keyStrUriSafe.charAt(contextDataVal));
+                                        contextDataVal = 0;
+                                    } else contextDataPosition++;
+                                }
+                                val = contextW.charCodeAt(0);
+                                for (i = 0; i < 16; i++) {
+                                    contextDataVal = (contextDataVal << 1) | (val & 1);
+                                    val >>= 1;
+                                    if (contextDataPosition == 5) {
+                                        contextDataPosition = 0;
+                                        contextData.push(keyStrUriSafe.charAt(contextDataVal));
+                                        contextDataVal = 0;
+                                    } else contextDataPosition++;
+                                }
+                            }
+                            contextEnLargeIn--;
+                            if (contextEnLargeIn == 0) {
+                                contextEnLargeIn = Math.pow(2, contextNumBits);
+                                contextNumBits++;
+                            }
+                            delete contextDictionaryToCreate[contextW];
+                        } else {
+                            val = contextDictionary[contextW];
+                            for (i = 0; i < contextNumBits; i++) {
+                                contextDataVal = (contextDataVal << 1) | (val & 1);
+                                val >>= 1;
+                                if (contextDataPosition == 5) {
+                                    contextDataPosition = 0;
+                                    contextData.push(keyStrUriSafe.charAt(contextDataVal));
+                                    contextDataVal = 0;
+                                } else contextDataPosition++;
+                            }
+                        }
+                        contextEnLargeIn--;
+                        if (contextEnLargeIn == 0) {
+                            contextEnLargeIn = Math.pow(2, contextNumBits);
+                            contextNumBits++;
+                        }
+                        contextDictionary[contextWC] = contextDictSize++;
+                        contextW = String(contextC);
+                    }
+                }
+                if (contextW !== '') {
+                    if (Object.prototype.hasOwnProperty.call(contextDictionaryToCreate, contextW)) {
+                        if (contextW.charCodeAt(0) < 256) {
+                            for (i = 0; i < contextNumBits; i++) {
+                                contextDataVal = (contextDataVal << 1);
+                                if (contextDataPosition == 5) {
+                                    contextDataPosition = 0;
+                                    contextData.push(keyStrUriSafe.charAt(contextDataVal));
+                                    contextDataVal = 0;
+                                } else contextDataPosition++;
+                            }
+                            val = contextW.charCodeAt(0);
+                            for (i = 0; i < 8; i++) {
+                                contextDataVal = (contextDataVal << 1) | (val & 1);
+                                val >>= 1;
+                                if (contextDataPosition == 5) {
+                                    contextDataPosition = 0;
+                                    contextData.push(keyStrUriSafe.charAt(contextDataVal));
+                                    contextDataVal = 0;
+                                } else contextDataPosition++;
+                            }
+                        } else {
+                            val = 1;
+                            for (i = 0; i < contextNumBits; i++) {
+                                contextDataVal = (contextDataVal << 1) | val;
+                                val = 0;
+                                if (contextDataPosition == 5) {
+                                    contextDataPosition = 0;
+                                    contextData.push(keyStrUriSafe.charAt(contextDataVal));
+                                    contextDataVal = 0;
+                                } else contextDataPosition++;
+                            }
+                            val = contextW.charCodeAt(0);
+                            for (i = 0; i < 16; i++) {
+                                contextDataVal = (contextDataVal << 1) | (val & 1);
+                                val >>= 1;
+                                if (contextDataPosition == 5) {
+                                    contextDataPosition = 0;
+                                    contextData.push(keyStrUriSafe.charAt(contextDataVal));
+                                    contextDataVal = 0;
+                                } else contextDataPosition++;
+                            }
+                        }
+                        delete contextDictionaryToCreate[contextW];
+                    } else {
+                        val = contextDictionary[contextW];
+                        for (i = 0; i < contextNumBits; i++) {
+                            contextDataVal = (contextDataVal << 1) | (val & 1);
+                            val >>= 1;
+                            if (contextDataPosition == 5) {
+                                contextDataPosition = 0;
+                                contextData.push(keyStrUriSafe.charAt(contextDataVal));
+                                contextDataVal = 0;
+                            } else contextDataPosition++;
+                        }
+                    }
+                }
+                val = 2;
+                for (i = 0; i < contextNumBits; i++) {
+                    contextDataVal = (contextDataVal << 1) | (val & 1);
+                    val >>= 1;
+                    if (contextDataPosition == 5) {
+                        contextDataPosition = 0;
+                        contextData.push(keyStrUriSafe.charAt(contextDataVal));
+                        contextDataVal = 0;
+                    } else contextDataPosition++;
+                }
+                while (true) {
+                    contextDataVal = (contextDataVal << 1);
+                    if (contextDataPosition == 5) {
+                        contextData.push(keyStrUriSafe.charAt(contextDataVal));
+                        break;
+                    } else contextDataPosition++;
+                }
+                return contextData.join('');
+            }
+
+            function decompress(compressed) {
+                if (compressed == null) return '';
+                if (compressed == '') return null;
+                const alpha = keyStrUriSafe;
+                let dictionary = [],
+                    next, enlargeIn = 4,
+                    dictSize = 4,
+                    numBits = 3,
+                    entry = '',
+                    result = [],
+                    i, w, bits, resb, maxpower, power, c,
+                    data = {
+                        val: getBaseValue(alpha, compressed[0]),
+                        position: 32,
+                        index: 1
+                    };
+                for (i = 0; i < 3; i++) dictionary[i] = i;
+                bits = 0;
+                maxpower = Math.pow(2, 2);
+                power = 1;
+                while (power != maxpower) {
+                    resb = data.val & data.position;
+                    data.position >>= 1;
+                    if (data.position == 0) {
+                        data.position = 32;
+                        data.val = getBaseValue(alpha, compressed[data.index++]);
+                    }
+                    bits |= (resb > 0 ? 1 : 0) * power;
+                    power <<= 1;
+                }
+                switch (next = bits) {
+                    case 0:
+                        bits = 0;
+                        maxpower = Math.pow(2, 8);
+                        power = 1;
+                        while (power != maxpower) {
+                            resb = data.val & data.position;
+                            data.position >>= 1;
+                            if (data.position == 0) {
+                                data.position = 32;
+                                data.val = getBaseValue(alpha, compressed[data.index++]);
+                            }
+                            bits |= (resb > 0 ? 1 : 0) * power;
+                            power <<= 1;
+                        }
+                        c = String.fromCharCode(bits);
+                        break;
+                    case 1:
+                        bits = 0;
+                        maxpower = Math.pow(2, 16);
+                        power = 1;
+                        while (power != maxpower) {
+                            resb = data.val & data.position;
+                            data.position >>= 1;
+                            if (data.position == 0) {
+                                data.position = 32;
+                                data.val = getBaseValue(alpha, compressed[data.index++]);
+                            }
+                            bits |= (resb > 0 ? 1 : 0) * power;
+                            power <<= 1;
+                        }
+                        c = String.fromCharCode(bits);
+                        break;
+                    case 2:
+                        return '';
+                }
+                dictionary[3] = c;
+                w = c;
+                result.push(c);
+                while (true) {
+                    if (data.index > compressed.length) return '';
+                    bits = 0;
+                    maxpower = Math.pow(2, numBits);
+                    power = 1;
+                    while (power != maxpower) {
+                        resb = data.val & data.position;
+                        data.position >>= 1;
+                        if (data.position == 0) {
+                            data.position = 32;
+                            data.val = getBaseValue(alpha, compressed[data.index++]);
+                        }
+                        bits |= (resb > 0 ? 1 : 0) * power;
+                        power <<= 1;
+                    }
+                    switch (c = bits) {
+                        case 0:
+                            bits = 0;
+                            maxpower = Math.pow(2, 8);
+                            power = 1;
+                            while (power != maxpower) {
+                                resb = data.val & data.position;
+                                data.position >>= 1;
+                                if (data.position == 0) {
+                                    data.position = 32;
+                                    data.val = getBaseValue(alpha, compressed[data.index++]);
+                                }
+                                bits |= (resb > 0 ? 1 : 0) * power;
+                                power <<= 1;
+                            }
+                            dictionary[dictSize++] = String.fromCharCode(bits);
+                            c = dictSize - 1;
+                            enlargeIn--;
+                            break;
+                        case 1:
+                            bits = 0;
+                            maxpower = Math.pow(2, 16);
+                            power = 1;
+                            while (power != maxpower) {
+                                resb = data.val & data.position;
+                                data.position >>= 1;
+                                if (data.position == 0) {
+                                    data.position = 32;
+                                    data.val = getBaseValue(alpha, compressed[data.index++]);
+                                }
+                                bits |= (resb > 0 ? 1 : 0) * power;
+                                power <<= 1;
+                            }
+                            dictionary[dictSize++] = String.fromCharCode(bits);
+                            c = dictSize - 1;
+                            enlargeIn--;
+                            break;
+                        case 2:
+                            return result.join('');
+                    }
+                    if (enlargeIn == 0) {
+                        enlargeIn = Math.pow(2, numBits);
+                        numBits++;
+                    }
+                    if (dictionary[c]) {
+                        entry = dictionary[c];
+                    } else {
+                        if (c === dictSize) {
+                            entry = w + w[0];
+                        } else return null;
+                    }
+                    result.push(entry);
+                    dictionary[dictSize++] = w + entry[0];
+                    enlargeIn--;
+                    if (enlargeIn == 0) {
+                        enlargeIn = Math.pow(2, numBits);
+                        numBits++;
+                    }
+                    w = entry;
+                }
+            }
+
+            return {
+                compress,
+                decompress
+            };
+        })();
+
+        // =====================
+        // INIT
+        // =====================
+        function init() {
+            // Check URL for shared data
+            const match = window.location.search.match(/[?&]data=([^&]*)/);
+            if (match) {
+                try {
+                    const raw = decodeURIComponent(match[1]);
+                    const json = LZ.decompress(raw);
+                    if (!json) throw new Error('decompress failed');
+                    const decoded = JSON.parse(json);
+                    if (!decoded.subjects) throw new Error('bad format');
+                    data = decoded;
+                    saveData();
+                    window.history.replaceState({}, '', window.location.pathname);
+                    showToast('📥 Study data imported successfully!', 'success');
+                } catch (e) {
+                    loadData();
+                    showToast('⚠️ Share link was invalid or corrupted', 'error');
+                }
+            } else {
+                loadData();
+            }
+            renderEmojis();
+            renderHome();
+        }
+
+        function loadData() {
+            try {
+                const stored = localStorage.getItem('studydesk_pro');
+                if (stored) data = JSON.parse(stored);
+            } catch (e) {
+                data = {
+                    subjects: []
+                };
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('studydesk_pro', JSON.stringify(data));
+        }
+
+        // =====================
+        // NAVIGATION
+        // =====================
+        function goHome() {
+            document.getElementById('page-home').classList.add('active');
+            document.getElementById('page-questions').classList.remove('active');
+            document.getElementById('back-btn').classList.remove('visible');
+            document.getElementById('header-actions').style.display = '';
+            currentSubjectId = null;
+            renderHome();
+        }
+
+        function openSubject(id) {
+            currentSubjectId = id;
+            document.getElementById('page-home').classList.remove('active');
+            document.getElementById('page-questions').classList.add('active');
+            document.getElementById('back-btn').classList.add('visible');
+            document.getElementById('header-actions').style.display = 'none';
+            renderQuestionsPage();
+        }
+
+        // =====================
+        // RENDER HOME
+        // =====================
+        function renderHome() {
+            const container = document.getElementById('subjects-container');
+            const badge = document.getElementById('header-badge');
+            badge.textContent = `${data.subjects.length} subject${data.subjects.length !== 1 ? 's' : ''}`;
+
+            if (!data.subjects.length) {
+                container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">📚</div>
+        <div class="empty-state-title">No subjects yet</div>
+        <div class="empty-state-sub">Add your first subject to start organizing your study questions and answers.</div>
+        <button class="btn btn-primary" onclick="openAddSubjectModal()">+ Add Your First Subject</button>
+      </div>`;
+                return;
+            }
+
+            container.innerHTML = `<div class="subjects-grid">${data.subjects.map(s => subjectCard(s)).join('')}</div>`;
+        }
+
+        function subjectCard(s) {
+            const total = s.questions.length;
+            const answered = s.questions.filter(q => q.answer && q.answer.trim()).length;
+            const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+            const tag = pct === 100 && total > 0 ?
+                `<span class="tag tag-success">✓ Complete</span>` :
+                pct > 0 ?
+                `<span class="tag tag-warning">${pct}% done</span>` :
+                `<span class="tag tag-muted">Not started</span>`;
+
+            return `
+    <div class="subject-card" onclick="openSubject('${s.id}')">
+      <div class="subject-card-top">
+        <div class="subject-emoji">${s.emoji}</div>
+        <div class="subject-actions" onclick="event.stopPropagation()">
+          <div class="icon-btn edit" onclick="openEditSubjectModal('${s.id}')" title="Edit">✏️</div>
+          <div class="icon-btn delete" onclick="deleteSubject('${s.id}')" title="Delete">🗑️</div>
+        </div>
+      </div>
+      <div class="subject-name">${escHtml(s.name)}</div>
+      <div class="subject-meta">${total} question${total !== 1 ? 's' : ''} &nbsp;·&nbsp; ${tag}</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" style="width:${pct}%"></div>
+      </div>
+      <div class="progress-label">
+        <span>${answered} answered</span>
+        <span>${pct}%</span>
+      </div>
+    </div>`;
+        }
+
+        // =====================
+        // RENDER QUESTIONS
+        // =====================
+        function renderQuestionsPage() {
+            const subject = data.subjects.find(s => s.id === currentSubjectId);
+            if (!subject) {
+                goHome();
+                return;
+            }
+
+            const total = subject.questions.length;
+            const answered = subject.questions.filter(q => q.answer && q.answer.trim()).length;
+            const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+            document.getElementById('questions-header-card').innerHTML = `
+    <div class="questions-header-card">
+      <div class="q-header-emoji">${subject.emoji}</div>
+      <div class="q-header-info">
+        <div class="q-header-name">${escHtml(subject.name)}</div>
+        <div class="q-stats">
+          <div class="q-stat"><strong>${total}</strong> Questions</div>
+          <div class="q-stat"><strong>${answered}</strong> Answered</div>
+          <div class="q-stat"><strong>${pct}%</strong> Complete</div>
+        </div>
+      </div>
+    </div>`;
+
+            const container = document.getElementById('questions-container');
+            if (!total) {
+                container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">❓</div>
+        <div class="empty-state-title">No questions yet</div>
+        <div class="empty-state-sub">Add questions to this subject and write answers below each one.</div>
+        <button class="btn btn-primary" onclick="openAddQuestionModal()">+ Add First Question</button>
+      </div>`;
+                return;
+            }
+
+            container.innerHTML = `<div class="questions-list">${subject.questions.map((q, i) => questionCard(q, i + 1)).join('')}</div>`;
+        }
+
+        function questionCard(q, num) {
+            const hasAnswer = q.answer && q.answer.trim();
+            return `
+    <div class="question-card" id="qcard-${q.id}">
+      <div class="question-card-header">
+        <div class="q-number">${num}</div>
+        <div class="q-text">${escHtml(q.question)}</div>
+        <div class="q-actions">
+          <div class="icon-btn edit" onclick="openEditQuestionModal('${q.id}')" title="Edit question">✏️</div>
+          <div class="icon-btn delete" onclick="deleteQuestion('${q.id}')" title="Delete">🗑️</div>
+        </div>
+      </div>
+      <div class="answer-section">
+        <div class="answer-tap" id="tap-${q.id}" onclick="startEditAnswer('${q.id}')" style="${hasAnswer ? 'display:none' : ''}">
+          Tap to write answer
+        </div>
+        <div class="answer-display ${hasAnswer ? 'has-answer' : ''}" id="adisplay-${q.id}">
+          ${hasAnswer ? `<div class="md-content">${renderMarkdown(q.answer)}</div>
+            <div style="margin-top:10px;display:flex;gap:8px;">
+              <button class="btn btn-ghost btn-icon" onclick="startEditAnswer('${q.id}')" title="Edit answer" style="font-size:13px;padding:6px 12px;">✏️ Edit</button>
+            </div>` : ''}
+        </div>
+        <div class="answer-edit-area" id="aedit-${q.id}">
+          <textarea class="answer-textarea" id="atextarea-${q.id}" placeholder="Write your answer here... Supports **bold**, _italic_, ==highlight==, # headings, - bullets, \`code\`, > quotes">${escHtml(q.answer || '')}</textarea>
+          <div class="answer-edit-btns">
+            <button class="btn btn-success" onclick="saveAnswer('${q.id}')">💾 Save</button>
+            <button class="btn btn-ghost" onclick="cancelAnswer('${q.id}')">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// =====================
+// ANSWER ACTIONS
+// =====================
+function startEditAnswer(qid) {
+  document.getElementById(`tap-${qid}`).style.display = 'none';
+  document.getElementById(`adisplay-${qid}`).style.display = 'none';
+  const editArea = document.getElementById(`aedit-${qid}`);
+  editArea.classList.add('active');
+  document.getElementById(`atextarea-${qid}`).focus();
+}
+
+function cancelAnswer(qid) {
+  const subject = data.subjects.find(s => s.id === currentSubjectId);
+  const q = subject.questions.find(q => q.id === qid);
+  const hasAnswer = q.answer && q.answer.trim();
+  document.getElementById(`aedit-${qid}`).classList.remove('active');
+  document.getElementById(`tap-${qid}`).style.display = hasAnswer ? 'none' : '';
+  document.getElementById(`adisplay-${qid}`).style.display = hasAnswer ? '' : 'none';
+}
+
+function saveAnswer(qid) {
+  const subject = data.subjects.find(s => s.id === currentSubjectId);
+  const q = subject.questions.find(q => q.id === qid);
+  const val = document.getElementById(`atextarea-${qid}`).value.trim();
+  q.answer = val;
+  saveData();
+  renderQuestionsPage();
+  showToast('Answer saved!', 'success');
+}
+
+// =====================
+// SUBJECT CRUD
+// =====================
+function openAddSubjectModal() {
+  editingSubjectId = null;
+  selectedEmoji = '📘';
+  document.getElementById('subject-modal-title').textContent = 'Add Subject';
+  document.getElementById('subject-name-input').value = '';
+  updateEmojiSelection();
+  openModal('modal-subject');
+  setTimeout(() => document.getElementById('subject-name-input').focus(), 100);
+}
+
+function openEditSubjectModal(id) {
+  const subject = data.subjects.find(s => s.id === id);
+  if (!subject) return;
+  editingSubjectId = id;
+  selectedEmoji = subject.emoji;
+  document.getElementById('subject-modal-title').textContent = 'Edit Subject';
+  document.getElementById('subject-name-input').value = subject.name;
+  updateEmojiSelection();
+  openModal('modal-subject');
+}
+
+function saveSubject() {
+  const name = document.getElementById('subject-name-input').value.trim();
+  if (!name) { showToast('Please enter a subject name', 'error'); return; }
+  if (editingSubjectId) {
+    const s = data.subjects.find(s => s.id === editingSubjectId);
+    s.name = name;
+    s.emoji = selectedEmoji;
+    showToast('Subject updated!', 'success');
+  } else {
+    data.subjects.push({ id: uid(), name, emoji: selectedEmoji, questions: [] });
+    showToast('Subject added!', 'success');
+  }
+  saveData();
+  closeModal('modal-subject');
+  renderHome();
+}
+
+function deleteSubject(id) {
+  if (!confirm('Delete this subject and all its questions?')) return;
+  data.subjects = data.subjects.filter(s => s.id !== id);
+  saveData();
+  renderHome();
+  showToast('Subject deleted', 'info');
+}
+
+// =====================
+// QUESTION CRUD
+// =====================
+function openAddQuestionModal() {
+  editingQuestionId = null;
+  document.getElementById('question-modal-title').textContent = 'Add Question';
+  document.getElementById('question-input').value = '';
+  openModal('modal-question');
+  setTimeout(() => document.getElementById('question-input').focus(), 100);
+}
+
+function openEditQuestionModal(id) {
+  const subject = data.subjects.find(s => s.id === currentSubjectId);
+  const q = subject.questions.find(q => q.id === id);
+  editingQuestionId = id;
+  document.getElementById('question-modal-title').textContent = 'Edit Question';
+  document.getElementById('question-input').value = q.question;
+  openModal('modal-question');
+}
+
+function saveQuestion() {
+  const text = document.getElementById('question-input').value.trim();
+  if (!text) { showToast('Please enter a question', 'error'); return; }
+  const subject = data.subjects.find(s => s.id === currentSubjectId);
+  if (editingQuestionId) {
+    const q = subject.questions.find(q => q.id === editingQuestionId);
+    q.question = text;
+    showToast('Question updated!', 'success');
+  } else {
+    subject.questions.push({ id: uid(), question: text, answer: '' });
+    showToast('Question added!', 'success');
+  }
+  saveData();
+  closeModal('modal-question');
+  renderQuestionsPage();
+}
+
+function deleteQuestion(id) {
+  if (!confirm('Delete this question and its answer?')) return;
+  const subject = data.subjects.find(s => s.id === currentSubjectId);
+  subject.questions = subject.questions.filter(q => q.id !== id);
+  saveData();
+  renderQuestionsPage();
+  showToast('Question deleted', 'info');
+}
+
+// =====================
+// EXPORT / IMPORT / SHARE
+// =====================
+function exportData() {
+  const json = JSON.stringify(data, null, 2);
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'studydesk.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Data exported!', 'success');
+}
+
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const imported = JSON.parse(ev.target.result);
+      if (!imported.subjects) throw new Error('Invalid format');
+      data = imported;
+      saveData();
+      renderHome();
+      showToast('Data imported!', 'success');
+    } catch(err) {
+      showToast('Invalid JSON file', 'error');
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+function generateShareLink() {
+  try {
+    const json = JSON.stringify(data);
+    const compressed = LZ.compress(json);
+    const encoded = encodeURIComponent(compressed);
+    const url = `${window.location.origin}${window.location.pathname}?data=${encoded}`;
+
+    // Warn if still too large (very rare with compression)
+    if (url.length > 8000) {
+      showToast('⚠️ Too much data for a URL. Please use Export instead.', 'error');
+      return;
+    }
+    shareLinkText = url;
+    document.getElementById('share-link-box').textContent = url;
+    openModal('modal-share');
+  } catch(e) {
+    showToast('Could not generate share link', 'error');
+  }
+}
+
+function copyShareLink() {
+  navigator.clipboard.writeText(shareLinkText).then(() => {
+    showToast('Link copied to clipboard!', 'success');
+    closeModal('modal-share');
+  }).catch(() => {
+    showToast('Copy failed. Please copy manually.', 'error');
+  });
+}
+
+// =====================
+// MARKDOWN RENDERER
+// =====================
+function renderMarkdown(text) {
+  if (!text) return '';
+  let html = escHtml(text);
+
+  // Headings
+  html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+  html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+  html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
+
+  // Horizontal rule
+  html = html.replace(/^---$/gm, '<hr>');
+
+  // Blockquote
+  html = html.replace(/^&gt; (.+)$/gm, '<blockquote>$1</blockquote>');
+
+  // Code
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+
+  // Bold
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+  // Italic
+  html = html.replace(/_([^_]+)_/g, '<em>$1</em>');
+
+  // Highlight
+  html = html.replace(/==([^=]+)==/g, '<mark>$1</mark>');
+
+  // Bullet list
+  html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
+  html = html.replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>');
+
+  // Numbered list
+  html = html.replace(/^\d+\. (.+)$/gm, '<li>$1</li>');
+
+  // Paragraphs for plain lines
+  html = html.replace(/^(?!<[a-zA-Z\/])(.+)$/gm, (m, g) => {
+    if (g.trim()) return `<p>${g}</p>`;
+    return m;
+  });
+
+  // Line breaks
+  html = html.replace(/\n\n/g, '');
+  html = html.replace(/\n(?!<)/g, '<br>');
+
+  return html;
+}
+
+// =====================
+// EMOJI
+// =====================
+function renderEmojis() {
+  const grid = document.getElementById('emoji-grid');
+  grid.innerHTML = EMOJIS.map(e =>
+    `<div class="emoji-opt ${e === selectedEmoji ? 'selected' : ''}" onclick="selectEmoji('${e}')">${e}</div>`
+  ).join('');
+}
+
+function selectEmoji(e) {
+  selectedEmoji = e;
+  updateEmojiSelection();
+}
+
+function updateEmojiSelection() {
+  document.querySelectorAll('.emoji-opt').forEach(el => {
+    el.classList.toggle('selected', el.textContent === selectedEmoji);
+  });
+}
+
+// =====================
+// MODAL
+// =====================
+function openModal(id) {
+  document.getElementById(id).classList.add('active');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) overlay.classList.remove('active');
+  });
+});
+
+// Enter key for inputs
+document.getElementById('subject-name-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') saveSubject();
+});
+
+// =====================
+// TOAST
+// =====================
+function showToast(msg, type = 'info') {
+  const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+  const container = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<span>${icons[type] || '💬'}</span> ${msg}`;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.classList.add('toast-fade');
+    setTimeout(() => el.remove(), 300);
+  }, 2800);
+}
+
+// =====================
+// UTILS
+// =====================
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+
+function escHtml(str) {
+  if (!str) return '';
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// =====================
+// START
+// =====================
+init();
+    </script>
+</body>
+
+</html>
